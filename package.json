@@ -1,0 +1,54 @@
+{
+  "name": "bare-bonjour-android",
+  "version": "0.0.0",
+  "description": "Android DNS-SD (Bonjour) bindings for Bare",
+  "addon": true,
+  "scripts": {
+    "format": "prettier --write . && lunte --fix",
+    "lint": "prettier --check . && lunte",
+    "test": "bare-native-test --platform android --timeout 900000 --runtime bare-ndk/runtime --android-manifest test/AndroidManifest.xml --defer bare-cov --before test/before.js --after test/after.js test.js"
+  },
+  "exports": {
+    "./package": "./package.json",
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "binding.cc",
+    "binding.js",
+    "CMakeLists.txt",
+    "lib",
+    "prebuilds"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cayasso/bare-bonjour-android.git"
+  },
+  "author": "Holepunch",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/cayasso/bare-bonjour-android/issues"
+  },
+  "homepage": "https://github.com/cayasso/bare-bonjour-android#readme",
+  "dependencies": {
+    "b4a": "^1.9.0",
+    "bare-events": "^2.9.2"
+  },
+  "devDependencies": {
+    "bare-fs": "^4.8.1",
+    "bare-native-test": "^0.1.5",
+    "bare-ndk": "^0.3.4",
+    "bare-os": "^3.9.3",
+    "brittle": "^4.6.1",
+    "cmake-android": "^0.1.9",
+    "cmake-bare": "^1.19.1",
+    "cmake-fetch": "^1.6.0",
+    "lunte": "^1.8.4",
+    "prettier": "^3.9.8",
+    "prettier-config-holepunch": "^2.0.0"
+  }
+}

@@ -1,0 +1,38 @@
+name: Prebuild
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prebuild:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: android
+            arch: x64
+          - os: ubuntu-24.04
+            platform: android
+            arch: ia32
+          - os: ubuntu-24.04
+            platform: android
+            arch: arm64
+          - os: ubuntu-24.04
+            platform: android
+            arch: arm
+    runs-on: ${{ matrix.os }}
+    name: Build / ${{ matrix.platform }}-${{ matrix.arch }}
+    steps:
+      - uses: holepunchto/actions/bare-base@d506e0e94a8b8f8284eefd8c7fb12a76116e0fd5 # v1
+      - uses: holepunchto/actions/compile-prebuilds@d506e0e94a8b8f8284eefd8c7fb12a76116e0fd5 # v1
+        with:
+          platform: ${{ matrix.platform }}
+          arch: ${{ matrix.arch }}
+          flags: -D ANDROID_STL=c++_static
+          upload: true
+  merge:
+    runs-on: ubuntu-latest
+    needs: prebuild
+    name: Merge
+    steps:
+      - uses: holepunchto/actions/merge-prebuilds@d506e0e94a8b8f8284eefd8c7fb12a76116e0fd5 # v1
